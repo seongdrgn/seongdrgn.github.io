@@ -8,23 +8,41 @@ redirect_from:
 ---
 
 <style>
-.section-sep { border: none; border-top: 1px solid #ccc; margin: 48px 0; }
-.pub { display:flex; align-items:flex-start; gap:20px; margin-bottom:32px; flex-wrap:wrap; }
+/* Colours: light mode first, dark mode overrides below */
+.page__content { --t-title:#003566; --t-sub:#5f6368; --t-line:#e8e8e8; --t-chip:#eef3f9; }
+html[data-theme="dark"] .page__content { --t-title:#a9d2fb; --t-sub:#c9cdd1; --t-line:#5e5e5e; --t-chip:#5a5f66; }
+
+.page__content h2 { margin-top:2.6em; }
+
+/* Research interests */
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chips span { padding:4px 14px; border-radius:16px; background:var(--t-chip); color:var(--t-title); font-size:0.9em; font-weight:600; }
+
+/* Publications */
+.pub { display:flex; align-items:flex-start; gap:20px; margin-bottom:32px; }
 .pub-thumb { width:300px; flex-shrink:0; margin-top:6px; }
 .pub-thumb img { width:100%; border-radius:4px; }
-.pub-title { color:#003566; font-weight:700; }
-.entry { display:grid; grid-template-columns:1fr 150px; gap:2px 22px; align-items:start; padding:12px 0; border-bottom:1px solid #f0f0f0; }
-.entry:last-of-type { border-bottom:none; }
-.entry-date { white-space:nowrap; color:#666; font-size:0.85em; text-align:right; }
-.note { color:#777; font-size:0.85em; }
+.pub-body { flex:1; min-width:0; }
+.pub-title { color:var(--t-title); font-weight:700; }
+
+/* Awards, projects, presentations, teaching */
+.entry { display:grid; grid-template-columns:150px 1fr; gap:2px 20px; align-items:baseline; padding:12px 0; border-bottom:1px solid var(--t-line); }
+.entry.last { border-bottom:none; }
+.entry-date { color:var(--t-sub); font-size:0.85em; }
+.entry-title { font-weight:700; }
+.entry-sub { color:var(--t-sub); font-size:0.9em; }
+
+.note { color:var(--t-sub); font-size:0.85em; }
 .links { margin-top:8px; }
-.links a { display:inline-block; padding:3px 12px; margin:4px 6px 0 0; border-radius:5px; background:#5b8bc2; color:#fff; font-size:0.82em; font-weight:600; text-decoration:none; border:1px solid #5b8bc2; }
-.links a:hover { background:#3f6fa6; border-color:#3f6fa6; }
-.tag { display:inline-block; padding:1px 9px; border-radius:4px; background:#ffe2a8; color:#8a5300; font-size:0.78em; font-weight:700; letter-spacing:0.2px; }
-@media (max-width: 600px) {
+.links a { display:inline-block; padding:3px 12px; margin:4px 6px 0 0; border-radius:5px; background:#3f6fa6; color:#fff; font-size:0.82em; font-weight:600; text-decoration:none; border:1px solid #3f6fa6; }
+.links a:hover { background:#2f5684; border-color:#2f5684; }
+.tag { display:inline-block; padding:1px 9px; border-radius:4px; background:#ffe2a8; color:#7a4900; font-size:0.78em; font-weight:700; letter-spacing:0.2px; white-space:nowrap; }
+.tag.ongoing { background:#d3efda; color:#1c5b30; }
+
+@media (max-width: 700px) {
+  .pub { flex-direction:column; gap:12px; }
   .pub-thumb { width:100%; }
-  .entry { grid-template-columns:1fr; gap:4px; }
-  .entry-date { text-align:left; }
+  .entry { grid-template-columns:1fr; }
 }
 </style>
 
@@ -34,13 +52,11 @@ My research builds **reinforcement learning** methods that transfer reliably fro
 
 ## Research Interests
 
-- Reinforcement Learning for Robotics
-- Sim-to-Real Transfer
-- Bridging the Sim-to-Real Gap
-- Robot Manipulation
-- Dexterous Manipulation
-
-<hr class="section-sep">
+<div class="chips">
+  <span>Reinforcement Learning for Robotics</span>
+  <span>Sim-to-Real Transfer</span>
+  <span>Dexterous Manipulation</span>
+</div>
 
 ## Publications
 
@@ -100,7 +116,7 @@ My research builds **reinforcement learning** methods that transfer reliably fro
     <span class="pub-title">Prediction of Delay-Free Scene for Quadruped Robot Teleoperation: Integrating Delayed Data with User Commands</span><br>
     Seunghyeon Ha*, <b>Seongyong Kim*</b>, Soo-Chul Lim<br>
     <i>IEEE Robotics and Automation Letters, vol. 10, no. 3, pp. 2846–2853, March 2025</i><br>
-    <i>IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS 2025)</i> <span class="tag">Oral &amp; Poster Presentation</span>
+    <i>IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS 2025)</i> <span class="tag">Oral &amp; Poster</span>
     <div class="links">
       <a href="https://ieeexplore.ieee.org/document/10857415" target="_blank">Paper</a>
       <a href="https://seongdrgn.github.io/scene-prediction-quadruped/" target="_blank">Project Page</a>
@@ -126,75 +142,89 @@ My research builds **reinforcement learning** methods that transfer reliably fro
   </div>
 </div>
 
-<hr class="section-sep">
+## Awards
+
+<div class="entry last">
+  <div class="entry-date">2025</div>
+  <div>
+    <span class="entry-title">Best Paper Award</span>
+    <div class="entry-sub">2025 Summer Conference of BK21FOUR AIMS Center<br>“Prediction of Delay-Free Scene for Quadruped Robot Teleoperation: Integrating Delayed Data with User Commands”</div>
+  </div>
+</div>
 
 ## Projects
 
+<!-- To add the funding agency and your role, put this line under the project's entry-title:
+    <div class="entry-sub">Funding agency · Role</div>
+-->
+
 <div class="entry">
-  <div>Development of Intelligent Autonomous Manipulation Technology for Humanoids with Reduced Dependency on Real-World Data</div>
   <div class="entry-date">Jul 2025 – Present</div>
-</div>
-
-<div class="entry">
-  <div>Robot Motion Generation AI based on Multimodal Vision/Tactile Information Driven by Language Model</div>
-  <div class="entry-date">Mar 2025 – Present</div>
-</div>
-
-<div class="entry">
   <div>
-    Collecting Large-scale Robot Manipulation Data in Physical Environment
+    <span class="entry-title">Development of Intelligent Autonomous Manipulation Technology for Humanoids with Reduced Dependency on Real-World Data</span> <span class="tag ongoing">Ongoing</span>
+  </div>
+</div>
+
+<div class="entry">
+  <div class="entry-date">Mar 2025 – Present</div>
+  <div>
+    <span class="entry-title">Robot Motion Generation AI based on Multimodal Vision/Tactile Information Driven by Language Model</span> <span class="tag ongoing">Ongoing</span>
+  </div>
+</div>
+
+<div class="entry">
+  <div class="entry-date">Aug 2024 – Dec 2024</div>
+  <div>
+    <span class="entry-title">Collecting Large-scale Robot Manipulation Data in Physical Environment</span>
     <div class="links">
       <a href="https://github.com/seongdrgn/Large-Scale-Robotic-Manipulation-Data-Collection" target="_blank">GitHub</a>
       <a href="https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&topMenu=100&dataSetSn=71825" target="_blank">Dataset</a>
     </div>
   </div>
-  <div class="entry-date">Aug 2024 – Dec 2024</div>
 </div>
 
-<div class="entry">
-  <div>Development of a High-performance Multimodal Electronic Skin Sensor of Hybrid-type and A Scalable Module for Robot Manipulation</div>
+<div class="entry last">
   <div class="entry-date">2021 – 2023</div>
+  <div>
+    <span class="entry-title">Development of a High-performance Multimodal Electronic Skin Sensor of Hybrid-type and A Scalable Module for Robot Manipulation</span>
+  </div>
 </div>
-
-<hr class="section-sep">
-
-## Awards
-
-<div class="entry">
-  <div>Best Paper Award, <i>2025 Summer Conference of BK21FOUR AIMS Center</i></div>
-  <div class="entry-date">2025</div>
-</div>
-
-<hr class="section-sep">
 
 ## Presentations
 
 <div class="entry">
+  <div class="entry-date">2025</div>
   <div>
-    Prediction of Delay-Free Scene for Quadruped Robot Teleoperation: Integrating Delayed Data With User Commands,
-    <i>IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</i>
+    <span class="entry-title">Prediction of Delay-Free Scene for Quadruped Robot Teleoperation: Integrating Delayed Data with User Commands</span> <span class="tag">Oral &amp; Poster</span>
+    <div class="entry-sub">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</div>
     <div class="links">
       <a href="files/IROS2025_Poster.pdf" target="_blank">Poster</a>
     </div>
   </div>
+</div>
+
+<div class="entry last">
   <div class="entry-date">2025</div>
+  <div>
+    <span class="entry-title">Multi-agent Reinforcement Learning for Catching Thrown Object using Pixel-wise Features</span> <span class="tag">Oral</span>
+    <div class="entry-sub">Workshop in Robot Learning (KROS)</div>
+  </div>
 </div>
 
+## Teaching Experience
+
 <div class="entry">
-  <div>Multi-agent Reinforcement Learning for Catching Thrown Object using Pixel-wise Features, <i>Workshop in Robot Learning (KROS)</i></div>
-  <div class="entry-date">2025</div>
+  <div class="entry-date">Spring 2024, 2025</div>
+  <div>
+    <span class="entry-title">Introduction to Intelligent Robotics (MEC4100)</span>
+    <div class="entry-sub">Teaching Assistant, Dongguk University</div>
+  </div>
 </div>
 
-<hr class="section-sep">
-
-## Work Experience
-
-<div class="entry">
-  <div>Teaching Assistant for Introduction to Intelligent Robotics (Dongguk Univ., MEC4100)</div>
-  <div class="entry-date">Mar – Jun 2025<br>Mar – Jun 2024</div>
-</div>
-
-<div class="entry">
-  <div>Teaching Assistant for Dynamics (Dongguk Univ., MEC2012)</div>
-  <div class="entry-date">Sep – Dec 2024<br>Sep – Dec 2022</div>
+<div class="entry last">
+  <div class="entry-date">Fall 2022, 2024</div>
+  <div>
+    <span class="entry-title">Dynamics (MEC2012)</span>
+    <div class="entry-sub">Teaching Assistant, Dongguk University</div>
+  </div>
 </div>
