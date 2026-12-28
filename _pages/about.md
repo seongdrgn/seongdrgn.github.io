@@ -46,6 +46,22 @@ My research builds **reinforcement learning** methods that transfer reliably fro
 
 <div class="pub">
   <div class="pub-thumb">
+    <img src="files/hand_adaptation.gif" alt="Cross-Object Hand Adaptation">
+  </div>
+  <div class="pub-body">
+    <span class="pub-title">Cross-Object Hand Adaptation for Demonstration Augmentation in Dexterous Manipulation</span><br>
+    Junhyeon Cho*, <b>Seongyong Kim*</b>, Soo-Chul Lim<br>
+    <i>IEEE Robotics and Automation Letters, vol. 12, no. 2, pp. 1665–1672, February 2027</i>
+    <div class="links">
+      <a href="https://ieeexplore.ieee.org/document/11831637" target="_blank">Paper</a>
+      <a href="https://jaycho01.github.io/hand-adaptation/" target="_blank">Project Page</a>
+    </div>
+    <span class="note">* Equal contribution</span>
+  </div>
+</div>
+
+<div class="pub">
+  <div class="pub-thumb">
     <img src="files/pixel2catch.gif" alt="Pixel2Catch">
   </div>
   <div class="pub-body">
